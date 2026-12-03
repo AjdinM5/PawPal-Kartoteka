@@ -13,8 +13,8 @@ public class Main {
             return;
         }
 
-        MongoCollection<Document> psi = database.getCollection("Psi");
-        psi.insertOne(new Document("ime", "Rex")
+        MongoCollection<Document> dog = database.getCollection("Dog");
+        dog.insertOne(new Document("ime", "Rex")
                         .append("dob",3)
                         .append("pasmina", "Mješanac"));
 
