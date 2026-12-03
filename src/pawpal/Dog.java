@@ -22,6 +22,17 @@ public class Dog {
         this.tezinaKg = tezinaKg;
     }
 
+    // Konstruktor s ID-om (za čitanje iz baze)
+    public Dog(ObjectId id, String ime, int dob, String pasmina, String status, String velicina, double tezinaKg) {
+        this.id = id;
+        this.ime = ime;
+        this.dob = dob;
+        this.pasmina = pasmina;
+        this.status = status;
+        this.velicina = velicina;
+        this.tezinaKg = tezinaKg;
+    }
+
     // Get metode
     public ObjectId getId() {
         return id;
