@@ -24,6 +24,23 @@ public class Main {
         System.out.println("Ispis: ");
         ispisi(dao);
 
+        // Update, uzimamo prvog psa i mijenjamo mu dob
+        Dog prvi = dao.dohvatiPse().get(0);
+        prvi.setDob(10);
+        dao.azurirajPsa(prvi);
+        System.out.println("Ažuriranje: ");
+        ispisi(dao);
+
+        // Udomljavanje, promjena statusa u "Udomljen"
+        dao.udomiPsa(prvi);
+        System.out.println("Udomljavanje: ");
+        ispisi(dao);
+
+        // Delete, brisanje psa iz baze
+        dao.izbrisiPsa(prvi);
+        System.out.println("Brisanje: ");
+        ispisi(dao);
+
         // Zatvaranje konekcije na bazu
         MongoDBConnection.disconnect();
     }
