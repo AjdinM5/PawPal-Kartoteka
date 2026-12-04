@@ -17,28 +17,17 @@ public class Main {
         // DogDAO klasa preko koje radimo operacije (CRUD)
         DogDAO dao = new DogDAO(database);
 
-        // Create, upis novog psa u bazu (ID mu dodijeli MongoDB)
-        dao.dodajPsa(new Dog("Rex", 3, "Mješanac", "U skloništu","Srednji", 18.5));
+        // Početni podaci, upisuju se samo ako je baza prazna
+        if (dao.dohvatiPse().size() == 0) {
+            dao.dodajPsa(new Dog("Rex", 3, "Mješanac", "U skloništu", "Srednji", 18.0));
+            dao.dodajPsa(new Dog("Luna", 2, "Labrador", "U skloništu", "Veliki", 29.0));
+            dao.dodajPsa(new Dog("Boris", 7, "Mješanac", "U skloništu", "Srednji", 21.0));
+            dao.dodajPsa(new Dog("Zara", 1, "Husky", "U skloništu", "Veliki", 26.0));
+        }
+
 
         // Read, ispis svih pasa iz baze
         System.out.println("Ispis: ");
-        ispisi(dao);
-
-        // Update, uzimamo prvog psa i mijenjamo mu dob
-        Dog prvi = dao.dohvatiPse().get(0);
-        prvi.setDob(10);
-        dao.azurirajPsa(prvi);
-        System.out.println("Ažuriranje: ");
-        ispisi(dao);
-
-        // Udomljavanje, promjena statusa u "Udomljen"
-        dao.udomiPsa(prvi);
-        System.out.println("Udomljavanje: ");
-        ispisi(dao);
-
-        // Delete, brisanje psa iz baze
-        dao.izbrisiPsa(prvi);
-        System.out.println("Brisanje: ");
         ispisi(dao);
 
         // Zatvaranje konekcije na bazu
