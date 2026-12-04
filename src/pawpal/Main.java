@@ -2,6 +2,7 @@ package pawpal;
 
 import com.mongodb.client.MongoDatabase;
 
+import javax.swing.*;
 import java.util.ArrayList;
 
 public class Main {
@@ -25,13 +26,18 @@ public class Main {
             dao.dodajPsa(new Dog("Zara", 1, "Husky", "U skloništu", "Veliki", 26.0));
         }
 
-
         // Read, ispis svih pasa iz baze
         System.out.println("Ispis: ");
         ispisi(dao);
 
-        // Zatvaranje konekcije na bazu
-        MongoDBConnection.disconnect();
+        // Otvaranje GUI-a
+        JFrame frame = new JFrame("GUI");
+        frame.setContentPane(new GUI().getMainPanel());
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(900, 600);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
     }
         // Read, učitava sve pse iz baze i ispisuje ih red po red
         private static void ispisi(DogDAO dao) {
