@@ -147,7 +147,8 @@ public class GUI {
 
             // Manje od 0 znači da nijedan red nije odabran
             if (red < 0) {
-                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!");
+                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!", "Upozorenje",
+                        JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
@@ -173,7 +174,8 @@ public class GUI {
 
             // Manje od 0 znači da nijedan red nije odabran
             if (red < 0) {
-                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!");
+                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!", "Upozorenje",
+                        JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
@@ -230,9 +232,11 @@ public class GUI {
                 pw.println("Srednji: " + srednji);
                 pw.println("Veliki: " + veliki);
                 upisiUdnevnik("Exportovan izvještaj");
-                JOptionPane.showMessageDialog(null, "Izvještaj je spašen u izvjestaj.txt");
+                JOptionPane.showMessageDialog(null, "Izvještaj je spašen u izvjestaj.txt", "Informacija",
+                        JOptionPane.INFORMATION_MESSAGE);
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(null, "Greška pri upisu u datoteku!");
+                JOptionPane.showMessageDialog(null, "Greška pri upisu u datoteku!", "Upozorenje",
+                        JOptionPane.WARNING_MESSAGE);
             }
 
         });
@@ -272,7 +276,8 @@ public class GUI {
             // U jedan red ide vrijeme i opis
             fw.write(vrijeme + " - " + opis + "\n");
         } catch (IOException ex) {
-            System.out.println("Greška pri upisu u dnevnik.");
+            JOptionPane.showMessageDialog(null, "Greška pri upisu u dnevnik.", "Upozorenje",
+                    JOptionPane.WARNING_MESSAGE);
         }
     }
 
