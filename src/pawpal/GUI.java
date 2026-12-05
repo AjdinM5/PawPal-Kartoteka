@@ -83,7 +83,8 @@ public class GUI {
             try {
                 // Ako je neko polje prazno, ispiši poruku i prekini
                 if (imeField.getText().isEmpty() || dobField.getText().isEmpty() || pasminaField.getText().isEmpty() || tezinaField.getText().isEmpty()) {
-                    JOptionPane.showMessageDialog(null, "Sva polja moraju biti popunjena, ne smije biti prazno!");
+                    JOptionPane.showMessageDialog(null, "Sva polja moraju biti popunjena, ne smije biti prazno!", "Upozorenje",
+                            JOptionPane.WARNING_MESSAGE);
                     return;
                 }
 
@@ -104,7 +105,8 @@ public class GUI {
 
             // Manje od 0 znači da nijedan red nije odabran
             if (red < 0) {
-                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!");
+                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!", "Upozorenje",
+                        JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
@@ -131,6 +133,32 @@ public class GUI {
                 JOptionPane.showMessageDialog(null, "Dob mora biti cijeli broj, a težina broj!");
             }
         });
+
+        // Dugme izbriši, uzme odabranog psa, pita korisnika za potvrdu i ako potvrdi, briše ga iz baze
+        izbrisiButton.addActionListener(e -> {
+            int red = Tabela.getSelectedRow(); // Koji je red odabran u tabeli, redovi se broje od 0 (prvi je 0, drugi 1...), a ako nijedan nije kliknut getSelectedRow() vrati -1
+
+            // Manje od 0 znači da nijedan red nije odabran
+            if (red < 0) {
+                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!");
+                return;
+            }
+
+            Dog dog = lista.get(red); // Pas iz liste na odabranom redu
+
+            // Dijaloški prozor s pitanjem i dugmadima Yes i No, odgovor spremamo u varijablu
+            int odgovor = JOptionPane.showConfirmDialog(null, "Jeste li sigurni da želite izbrisati ovaj karton?",
+                    "Potvrda brisanja", JOptionPane.YES_NO_OPTION);
+
+            // Briše se samo ako je korisnik kliknuo "Yes"
+            if (odgovor == JOptionPane.YES_OPTION) {
+                dao.izbrisiPsa(dog);
+                osvjeziTabelu();
+                ocistiPolja();
+            }
+
+        });
+
     }
 
     // Učita sve pse iz baze i ponovo napuni tabelu
