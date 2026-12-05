@@ -31,7 +31,7 @@ public class Main {
         ispisi(dao);
 
         // Otvaranje GUI-a
-        JFrame frame = new JFrame("GUI");
+        JFrame frame = new JFrame("PawPal Kartoteka");
         frame.setContentPane(new GUI(dao).getMainPanel());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(900, 600);

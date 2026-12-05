@@ -32,6 +32,7 @@
               <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Upiši psa"/>
             </properties>
           </component>
@@ -40,6 +41,7 @@
               <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Ažuriraj"/>
             </properties>
           </component>
@@ -48,6 +50,7 @@
               <grid row="0" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Izbriši"/>
             </properties>
           </component>
@@ -56,6 +59,7 @@
               <grid row="0" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Udomi psa"/>
             </properties>
           </component>
@@ -64,6 +68,7 @@
               <grid row="0" column="4" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Export"/>
             </properties>
           </component>
@@ -82,6 +87,7 @@
               <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Ime"/>
             </properties>
           </component>
@@ -93,7 +99,9 @@
                 <maximum-size width="150" height="-1"/>
               </grid>
             </constraints>
-            <properties/>
+            <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
+            </properties>
           </component>
           <component id="c1a95" class="javax.swing.JTextField" binding="dobField">
             <constraints>
@@ -103,13 +111,16 @@
                 <maximum-size width="100" height="-1"/>
               </grid>
             </constraints>
-            <properties/>
+            <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
+            </properties>
           </component>
           <component id="dd06d" class="javax.swing.JLabel" binding="dobLabel">
             <constraints>
               <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Dob"/>
             </properties>
           </component>
@@ -118,6 +129,7 @@
               <grid row="0" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Pasmina"/>
             </properties>
           </component>
@@ -129,13 +141,16 @@
                 <maximum-size width="100" height="-1"/>
               </grid>
             </constraints>
-            <properties/>
+            <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
+            </properties>
           </component>
           <component id="2ce76" class="javax.swing.JLabel" binding="tezinaLabel">
             <constraints>
               <grid row="0" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Težina (kg)"/>
             </properties>
           </component>
@@ -147,13 +162,16 @@
                 <maximum-size width="100" height="-1"/>
               </grid>
             </constraints>
-            <properties/>
+            <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
+            </properties>
           </component>
           <component id="4df89" class="javax.swing.JLabel" binding="statusLabel">
             <constraints>
               <grid row="0" column="4" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Status"/>
             </properties>
           </component>
@@ -165,13 +183,16 @@
                 <maximum-size width="100" height="-1"/>
               </grid>
             </constraints>
-            <properties/>
+            <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
+            </properties>
           </component>
           <component id="8541" class="javax.swing.JLabel" binding="velicinaLabel">
             <constraints>
               <grid row="0" column="5" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
               <text value="Veličina"/>
             </properties>
           </component>
@@ -183,7 +204,9 @@
                 <maximum-size width="100" height="-1"/>
               </grid>
             </constraints>
-            <properties/>
+            <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
+            </properties>
           </component>
         </children>
       </grid>
@@ -196,7 +219,10 @@
         <children>
           <component id="5a5ba" class="javax.swing.JTable" binding="Tabela">
             <constraints/>
-            <properties/>
+            <properties>
+              <font name="JetBrains Mono" size="14" style="0"/>
+              <rowHeight value="28"/>
+            </properties>
           </component>
         </children>
       </scrollpane>
