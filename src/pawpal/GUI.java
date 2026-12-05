@@ -7,6 +7,8 @@ import java.awt.event.MouseEvent;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class GUI {
@@ -94,6 +96,7 @@ public class GUI {
                 Dog dog = new Dog(imeField.getText(), Integer.parseInt(dobField.getText()), pasminaField.getText(), statusCombo.getSelectedItem().toString(),
                         velicinaCombo.getSelectedItem().toString(), Double.parseDouble(tezinaField.getText().replace(",", ".")));
                 dao.dodajPsa(dog);
+                upisiUdnevnik("Upisan pas: " + dog.getIme());
                 osvjeziTabelu();
                 ocistiPolja();
                 // Ako dob ili težina nisu brojevi, ispiši poruku
@@ -130,6 +133,7 @@ public class GUI {
                 dog.setTezinaKg(Double.parseDouble(tezinaField.getText().replace(",", ".")));
 
                 dao.azurirajPsa(dog);
+                upisiUdnevnik("Ažuriran pas: " + dog.getIme());
                 osvjeziTabelu();
                 ocistiPolja();
             } catch(NumberFormatException ex){
@@ -156,6 +160,7 @@ public class GUI {
             // Briše se samo ako je korisnik kliknuo "Yes"
             if (odgovor == JOptionPane.YES_OPTION) {
                 dao.izbrisiPsa(dog);
+                upisiUdnevnik("Izbrisan pas: " + dog.getIme());
                 osvjeziTabelu();
                 ocistiPolja();
             }
@@ -175,6 +180,7 @@ public class GUI {
             Dog dog = lista.get(red); // Pas iz liste na odabranom redu
 
             dao.udomiPsa(dog);
+            upisiUdnevnik("Udomljen pas: " + dog.getIme());
             osvjeziTabelu();
             ocistiPolja();
 
@@ -223,7 +229,7 @@ public class GUI {
                 pw.println("Mali: " + mali);
                 pw.println("Srednji: " + srednji);
                 pw.println("Veliki: " + veliki);
-
+                upisiUdnevnik("Exportovan izvještaj");
                 JOptionPane.showMessageDialog(null, "Izvještaj je spašen u izvjestaj.txt");
             } catch (IOException ex) {
                 JOptionPane.showMessageDialog(null, "Greška pri upisu u datoteku!");
@@ -255,6 +261,19 @@ public class GUI {
         statusCombo.setSelectedIndex(0);
         velicinaCombo.setSelectedIndex(0);
 
+    }
+
+    // Bonus, upisuje vrijeme i opis akcije u dnevnik.txt
+    private void upisiUdnevnik(String opis) {
+        // parametar true, omogućava da stari zapis ostane, a da se novi doda na kraj
+        try (FileWriter fw = new FileWriter("dnevnik.txt", true)) {
+            // Trenutno vrijeme u obliku npr. 05.12.2026 18:09:00
+            String vrijeme = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss"));
+            // U jedan red ide vrijeme i opis
+            fw.write(vrijeme + " - " + opis + "\n");
+        } catch (IOException ex) {
+            System.out.println("Greška pri upisu u dnevnik.");
+        }
     }
 
 
