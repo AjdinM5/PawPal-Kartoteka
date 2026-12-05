@@ -4,6 +4,9 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class GUI {
@@ -176,6 +179,58 @@ public class GUI {
             ocistiPolja();
 
         });
+
+        // Dugme Export, prebroji pse po statusu, veličini i upiše izvještaj u izvjestaj.txt
+        exportButton.addActionListener(e -> {
+            int ukupno = lista.size(); // Ukupan broj pasa
+            int uSklonistu = 0;
+            int udomljeni = 0;
+            int naLijecenju = 0;
+            int mali = 0;
+            int srednji = 0;
+            int veliki = 0;
+
+            // Prolazimo kroz sve pse i povećavamo odgovarajući brojač
+            for (int i=0;i<lista.size();i++){
+                Dog d = lista.get(i);
+
+                // Brojanje po statusu
+                if (d.getStatus().equals("U skloništu")) {
+                    uSklonistu++;
+                } else if (d.getStatus().equals("Udomljen")) {
+                    udomljeni++;
+                } else if (d.getStatus().equals("Na liječenju")) {
+                    naLijecenju++;
+            }
+                // Brojanje po veličini
+                if (d.getVelicina().equals("Mali")) {
+                    mali++;
+                } else if (d.getVelicina().equals("Srednji")) {
+                    srednji++;
+                } else if (d.getVelicina().equals("Veliki")) {
+                    veliki++;
+                }
+            }
+
+            // Otvaramo izvjestaj.txt i upisujemo podatke
+            try (PrintWriter pw = new PrintWriter(new FileWriter("izvjestaj.txt"))) {
+                pw.println("Ukupno pasa: " + ukupno);
+                pw.println("U skloništu: " + uSklonistu);
+                pw.println("Udomljeni: " + udomljeni);
+                pw.println("Na liječenju: " + naLijecenju);
+                pw.println();
+                pw.println("Po veličinama: ");
+                pw.println("Mali: " + mali);
+                pw.println("Srednji: " + srednji);
+                pw.println("Veliki: " + veliki);
+
+                JOptionPane.showMessageDialog(null, "Izvještaj je spašen u izvjestaj.txt");
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(null, "Greška pri upisu u datoteku!");
+            }
+
+        });
+
 
     }
 
