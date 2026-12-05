@@ -2,6 +2,8 @@ package pawpal;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 public class GUI {
@@ -29,10 +31,12 @@ public class GUI {
     private JTable Tabela;
     private JScrollPane scollPane;
 
+    // dao služi za rad s bazom, model drži podatke tabele, lista čuva pse iz baze
     private DogDAO dao;
     private DefaultTableModel model;
     private ArrayList<Dog> lista = new ArrayList<>();
 
+    // Konstruktor, izvrši se kad se otvori prozor
     public GUI(DogDAO dao) {
         this.dao = dao;
 
@@ -45,6 +49,7 @@ public class GUI {
         velicinaCombo.addItem("Srednji");
         velicinaCombo.addItem("Veliki");
 
+        // Tabeli dodjeljujemo nazive kolona
         String[] kolone = {"Ime", "Dob", "Pasmina", "Status", "Veličina", "Težina (kg)"};
         model = new DefaultTableModel(kolone, 0) {
             @Override
@@ -56,11 +61,45 @@ public class GUI {
 
         osvjeziTabelu();
 
+        // Klik na red u tabeli, podaci tog psa se upišu u polja za unos
+        Tabela.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int red = Tabela.getSelectedRow();
+                if (red >= 0) {
+                    Dog dog = lista.get(red);
+                    imeField.setText(dog.getIme());
+                    dobField.setText(String.valueOf(dog.getDob()));
+                    pasminaField.setText(dog.getPasmina());
+                    tezinaField.setText(String.valueOf(dog.getTezinaKg()));
+                    statusCombo.setSelectedItem(dog.getStatus());
+                    velicinaCombo.setSelectedItem(dog.getVelicina());
+                }
+            }
+        });
 
+        // Dugme upiši, provjeri polja, doda psa, spremi ga u bazu i osvježi tabelu
+        upisiButton.addActionListener(e -> {
+            try {
+                // Ako je neko polje prazno, ispiši poruku i prekini
+                if (imeField.getText().isEmpty() || dobField.getText().isEmpty() || pasminaField.getText().isEmpty() || tezinaField.getText().isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Sva polja moraju biti popunjena, ne smije biti prazno!");
+                    return;
+                }
 
-
+                Dog dog = new Dog(imeField.getText(), Integer.parseInt(dobField.getText()), pasminaField.getText(), statusCombo.getSelectedItem().toString(),
+                        velicinaCombo.getSelectedItem().toString(), Double.parseDouble(tezinaField.getText()));
+                dao.dodajPsa(dog);
+                osvjeziTabelu();
+                ocistiPolja();
+                // Ako dob ili težina nisu brojevi, ispiši poruku
+            } catch (NumberFormatException ex){
+                JOptionPane.showMessageDialog(null, "Dob mora biti cijeli broj, a težina broj!");
+            }
+        });
     }
 
+    // Učita sve pse iz baze i ponovo napuni tabelu
     private void osvjeziTabelu() {
         lista = dao.dohvatiPse();
         model.setRowCount(0);
@@ -70,6 +109,17 @@ public class GUI {
                     d.getIme(),  d.getDob(), d.getPasmina(), d.getStatus(), d.getVelicina(), d.getTezinaKg()
             });
         }
+    }
+
+    // Briše sve što je upisano u polja i vraća padajuće popise (comboBox) na prvu opciju
+    private void ocistiPolja() {
+        imeField.setText("");
+        dobField.setText("");
+        pasminaField.setText("");
+        tezinaField.setText("");
+        statusCombo.setSelectedIndex(0);
+        velicinaCombo.setSelectedIndex(0);
+
     }
 
 
