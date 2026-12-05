@@ -88,12 +88,46 @@ public class GUI {
                 }
 
                 Dog dog = new Dog(imeField.getText(), Integer.parseInt(dobField.getText()), pasminaField.getText(), statusCombo.getSelectedItem().toString(),
-                        velicinaCombo.getSelectedItem().toString(), Double.parseDouble(tezinaField.getText()));
+                        velicinaCombo.getSelectedItem().toString(), Double.parseDouble(tezinaField.getText().replace(",", ".")));
                 dao.dodajPsa(dog);
                 osvjeziTabelu();
                 ocistiPolja();
                 // Ako dob ili težina nisu brojevi, ispiši poruku
             } catch (NumberFormatException ex){
+                JOptionPane.showMessageDialog(null, "Dob mora biti cijeli broj, a težina broj!");
+            }
+        });
+
+        // Dugme Ažuriraj, uzme odabranog psa, upiše nove podatke iz polja i spremi ih u bazu
+        azurirajButton.addActionListener(e -> {
+            int red = Tabela.getSelectedRow(); // Koji je red odabran u tabeli, redovi se broje od 0 (prvi je 0, drugi 1...), a ako nijedan nije kliknut getSelectedRow() vrati -1
+
+            // Manje od 0 znači da nijedan red nije odabran
+            if (red < 0) {
+                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!");
+                return;
+            }
+
+            try {
+                // Ako je neko polje prazno, ispiši poruku i prekini
+                if (imeField.getText().isEmpty() || dobField.getText().isEmpty() || pasminaField.getText().isEmpty() || tezinaField.getText().isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Sva polja moraju biti popunjena, ne smije biti prazno!");
+                    return;
+                }
+
+                Dog dog = lista.get(red); // Pas iz liste na odabranom redu
+
+                dog.setIme(imeField.getText());
+                dog.setDob(Integer.parseInt(dobField.getText()));
+                dog.setPasmina(pasminaField.getText());
+                dog.setStatus(statusCombo.getSelectedItem().toString());
+                dog.setVelicina(velicinaCombo.getSelectedItem().toString());
+                dog.setTezinaKg(Double.parseDouble(tezinaField.getText().replace(",", ".")));
+
+                dao.azurirajPsa(dog);
+                osvjeziTabelu();
+                ocistiPolja();
+            } catch(NumberFormatException ex){
                 JOptionPane.showMessageDialog(null, "Dob mora biti cijeli broj, a težina broj!");
             }
         });
