@@ -159,6 +159,24 @@ public class GUI {
 
         });
 
+        // Dugme Udomi psa, uzme odabranog psa i u bazi mu promijeni status u "Udomljen"
+        udomiButton.addActionListener(e -> {
+            int red = Tabela.getSelectedRow(); // Koji je red odabran u tabeli, redovi se broje od 0 (prvi je 0, drugi 1...), a ako nijedan nije kliknut getSelectedRow() vrati -1
+
+            // Manje od 0 znači da nijedan red nije odabran
+            if (red < 0) {
+                JOptionPane.showMessageDialog(null, "Prvo odaberite red u tabeli!");
+                return;
+            }
+
+            Dog dog = lista.get(red); // Pas iz liste na odabranom redu
+
+            dao.udomiPsa(dog);
+            osvjeziTabelu();
+            ocistiPolja();
+
+        });
+
     }
 
     // Učita sve pse iz baze i ponovo napuni tabelu
