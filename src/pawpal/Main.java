@@ -32,7 +32,7 @@ public class Main {
 
         // Otvaranje GUI-a
         JFrame frame = new JFrame("GUI");
-        frame.setContentPane(new GUI().getMainPanel());
+        frame.setContentPane(new GUI(dao).getMainPanel());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(900, 600);
         frame.setLocationRelativeTo(null);
